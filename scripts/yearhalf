@@ -1,0 +1,4 @@
+#!/usr/bin/python3
+from datetime import date
+half = 1 if date.today().month <= 6 else 2
+print(f"H{half}")

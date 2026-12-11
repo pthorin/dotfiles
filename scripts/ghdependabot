@@ -22,6 +22,13 @@ query($name: String!, $owner: String!) {
 }
 ' -t '
 {{ range .data.repository.vulnerabilityAlerts.nodes }}
+  {{ if .fixedAt }}
+  {{ else if .dismissedAt }}
+  {{ else }}
+- {{ .securityVulnerability.package.name }}
+  {{end}}
+{{ end }}
+{{ range .data.repository.vulnerabilityAlerts.nodes }}
 
   {{ if .fixedAt }}
   {{ else if .dismissedAt }}
@@ -35,4 +42,4 @@ query($name: String!, $owner: String!) {
   {{ end }}
 {{ end }}
 
-' | glow -
+' | glow -p -

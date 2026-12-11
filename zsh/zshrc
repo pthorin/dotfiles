@@ -109,6 +109,8 @@ export PATH=$PATH:~/repos/docker-bin
 export PATH=$PATH:/usr/local/bin/kui
 export PATH=$PATH:~/.cargo/bin
 
+export FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1
+
 if (( ! ${fpath[(I)/usr/local/share/zsh/site-functions]} )); then
   FPATH=/usr/local/share/zsh/site-functions:$FPATH
 fi
@@ -229,6 +231,12 @@ if [[ ! -d "$ZSH/completions" || ! -f "$ZSH/completions/_yq" ]]; then
     echo "yq added completions: yq shell-completion zsh > $ZSH/completions/_yq"
 fi
 
+if [[ ! -d "$ZSH/completions" || ! -f "$ZSH/completions/_dotnet" ]]; then
+  mkdir -pv $ZSH/completions
+  dotnet completions script zsh > $ZSH/completions/_dotnet
+  echo "dotnet added completions: dotnet completions script zsh > $ZSH/completions/_dotnet"
+fi
+
 # sdk complete
 function sdk() {
   unset -f sdk
@@ -246,6 +254,12 @@ if [[ ! -d "$ZSH/completions" || ! -f "$ZSH/completions/_k9s" ]]; then
     mkdir -pv $ZSH/completions
     k9s completion zsh > $ZSH/completions/_k9s
     echo "k9s added completions: k9s completion zsh > $ZSH/completions/_k9s"
+fi
+
+if [[ ! -d "$ZSH/completions" || ! -f "$ZSH/completions/_dependabot" ]]; then
+    mkdir -pv $ZSH/completions
+    dependabot completion zsh > $ZSH/completions/_dependabot
+    echo "dependabot added completions: dependabot completion zsh > $ZSH/completions/_dependabot"
 fi
 
 setopt nobanghist # disable history expansion
@@ -280,3 +294,4 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 
 
+export PATH="/home/pthorin/.dotnetup:$PATH"

@@ -10,6 +10,30 @@ update_changelog_gh() {
 
 }
 
+wtfcountlines() {
+cat << EOF
+# For neovim: g Ctrl+g
+EOF
+}
+
+wtfapproles() {
+/usr/bin/cat << EOF
+# list apps
+az ad app list -o table --filter "startsWith(displayName,'passport-experience-be')"
+# list service principals (enterprise objects)
+az ad sp list -o table --filter "startsWith(displayName,'passport-experience-be')"
+# set variables 
+# - CONSUMER_ENTERPRISE_OBJECT_ID
+# - PROVIDER_ENTERPRISE_OBJECT_ID
+# - APP_ROLE_ID (Application Id)
+
+az rest \\
+--method POST \\
+--url https://graph.microsoft.com/beta/servicePrincipals/$PROVIDER_ENTERPRISE_OBJECT_ID/appRoleAssignments \\
+--body '{ "principalId": "$CONSUMER_ENTERPRISE_OBJECT_ID", "resourceId": "$PROVIDER_ENTERPRISE_OBJECT_ID", "appRoleId": "$APP_ROLE_ID" }'
+EOF
+}
+
 wtfyaml() {
   cat << EOF
   # install yq
@@ -235,8 +259,11 @@ restartwifi() {
 }
 
 ### vim
-vimfind(){
-  vim -c ":find $1"
+#vimfind(){
+#  vim -c ":find $1"
+#}
+vimfind() {
+  fdfind --type f --strip-cwd-prefix | fzf --query "$1" --bind "enter:execute(vim {})"
 }
 plainvim() {
   vim -u NONE "$@"
@@ -565,7 +592,7 @@ kcimage() {
 }
 
 ghcopyurl() {
-  gh pr view --json url |jq --raw-output ".url" |pbcopy && echo "Copied url to clipboard"
+  gh pr view "$1" --json url |jq --raw-output ".url" |pbcopy && echo "Copied url to clipboard"
 }
 
 glcopyurl() {
@@ -609,4 +636,8 @@ fe () {
 	local files
 	IFS=$'\n' files=($(fzf-tmux --query="$1" --multi --select-1 --exit-0)) 
 	[[ -n "$files" ]] && ${EDITOR:-nvim} "${files[@]}"
+}
+
+agvim() {
+  ag $@ --files-with-matches |xargs vim
 }

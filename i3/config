@@ -352,16 +352,16 @@ bindsym $mod+section exec $home/thirdparty-repos/Rofication/rofication-gui.py
 # Make the currently focused window a scratchpad
 bindsym $mod+Shift+minus move scratchpad
 for_window [title="^Spotify"] mark "music" #, move scratchpad
-# for_window [title="^Slack"] move scratchpad
-for_window [title="Signal"] move scratchpad
+#for_window [title="^Slack"] move scratchpad
+for_window [title="^Signal"] move scratchpad
 # for_window [title="^Riot"] move scratchpad
 # for_window [title="^Element"] move scratchpad
 for_window [title=".*Discord$"] move scratchpad
 # for_window [title=".*Teams$"] move scratchpad
 bindsym $mod+comma [con_mark="music"] scratchpad show
 # bindsym F12 [con_mark="music"] scratchpad show
-#bindsym $mod+period [title=".*Slack.*"] scratchpad show
-bindsym $mod+period [title=".*Slack.*"] focus
+bindsym $mod+period [title=".*Slack.*"] scratchpad show
+#bindsym $mod+period [title=".*Slack.*"] focus
 # bindsym $mod+period [title=".*Slack.*"] focus
 bindsym $mod+t [title=".*Teams$"] scratchpad show
 # bindsym F9 [title="^Slack"] scratchpad show
